@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-wordmark: "Outfit", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #F6F4F5;
+  --color-ink: #111111;
+  --color-ink-muted: #4B4347;
+
+  /* Dreamy HUSH dusty-rose pink band & soft arch paired with verified WCAG AA deep plum ink */
+  --color-rose-band: #DC869B;
+  --color-rose-arch: #E8A2B4;
+  --color-rose-deep: #7E2B41;
+  --color-rose-ink: #1E0B10;
+  --color-rose-muted: #4A1523;
+  --color-blush-soft: #F8E5EA;
+  --color-plum-ink: #5C1F30;
+  --color-wordmark-pink: #E39AAE;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  /* Accessible visible focus indicator across all controls (R-32) */
+  :focus-visible {
+    outline: 2.5px solid #111111;
+    outline-offset: 3px;
+  }
+
+  .focus-on-rose:focus-visible {
+    outline: 2.5px solid #1E0B10;
+    outline-offset: 3px;
+  }
+}
+
+.rose-arch-card {
+  border-radius: 999px 999px 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
