@@ -36,7 +36,6 @@ export default function ShowcaseBand({ onSelectProduct, onAddToCart }) {
   const [activeTab, setActiveTab] = useState('semua')
   const [startIndex, setStartIndex] = useState(0)
   const [direction, setDirection] = useState(1)
-  const [autoSlide, setAutoSlide] = useState(false)
   const [recentlyAddedId, setRecentlyAddedId] = useState(null)
 
   const filteredProducts = PRODUCTS.filter((product) =>
@@ -44,15 +43,6 @@ export default function ShowcaseBand({ onSelectProduct, onAddToCart }) {
   )
 
   const total = filteredProducts.length
-
-  useEffect(() => {
-    if (!autoSlide || prefersReducedMotion || total <= visibleCount) return
-    const timer = window.setInterval(() => {
-      setDirection(1)
-      setStartIndex((prev) => (prev + 1) % total)
-    }, 3600)
-    return () => window.clearInterval(timer)
-  }, [autoSlide, prefersReducedMotion, total, visibleCount])
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId)
@@ -323,41 +313,6 @@ export default function ShowcaseBand({ onSelectProduct, onAddToCart }) {
             </button>
           </div>
         )}
-
-        {/* Footer controls */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-[#1E0B10] sm:mt-7">
-          <span>
-            {visibleCount === 1
-              ? `Set ${startIndex + 1} daripada ${total} (Leret kiri/kanan)`
-              : `Memaparkan ${displayLimit} daripada ${total} set`}
-          </span>
-          <span aria-hidden="true">|</span>
-          {!prefersReducedMotion && total > visibleCount && (
-            <>
-              <button
-                type="button"
-                onClick={() => setAutoSlide((v) => !v)}
-                aria-pressed={autoSlide}
-                className={`focus-on-rose inline-flex min-h-[44px] items-center rounded-full px-3.5 text-xs font-bold transition-colors active:scale-95 ${
-                  autoSlide
-                    ? 'bg-[#7E2B41] text-white'
-                    : 'bg-[#F8E5EA] text-[#5C1F30] hover:bg-white'
-                }`}
-              >
-                {autoSlide ? 'Hentikan Auto-Luncur' : 'Main Auto-Luncur'}
-              </button>
-              <span aria-hidden="true" className="hidden sm:inline">
-                |
-              </span>
-            </>
-          )}
-          <a
-            href="#koleksi"
-            className="focus-on-rose inline-flex min-h-[44px] items-center font-bold text-[#1E0B10] underline underline-offset-4 hover:text-[#4A1523]"
-          >
-            Lihat semua 7 set
-          </a>
-        </div>
       </div>
     </section>
   )
