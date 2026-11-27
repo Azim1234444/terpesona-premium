@@ -128,12 +128,12 @@ export default function EditorialAbout() {
           </div>
         </div>
 
-        {/* Oversized Blush-Pink Display Wordmark leading cleanly into Koleksi kami */}
+        {/* Oversized Blush-Pink Display Wordmark scaled cleanly so all 9 letters fit down to 320px phones */}
         <div
           aria-hidden="true"
-          className="mt-12 overflow-hidden border-b border-[#111111]/12 pb-5 select-none sm:mt-16"
+          className="mt-10 border-b border-[#111111]/12 pb-4 select-none sm:mt-16 sm:pb-5"
         >
-          <p className="font-[family-name:var(--font-wordmark)] text-[clamp(3.3rem,12vw,9.4rem)] leading-[0.84] font-black tracking-[-0.03em] text-[#E39AAE]">
+          <p className="text-center font-[family-name:var(--font-wordmark)] text-[clamp(2.15rem,10.8vw,9.2rem)] leading-[0.86] font-black tracking-[-0.03em] whitespace-nowrap text-[#E39AAE] sm:text-left">
             {BRAND.shortMark}
           </p>
         </div>
