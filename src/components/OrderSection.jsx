@@ -108,9 +108,9 @@ export default function OrderSection() {
     <section
       id="tempah"
       aria-labelledby="tempah-heading"
-      className="border-t border-[#111111]/12 bg-white py-16 sm:py-20"
+      className="border-t border-[#111111]/12 bg-white pt-12 pb-28 sm:pt-20 md:pb-12"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left column: Real direct contact details */}
           <div className="lg:col-span-5">
@@ -256,7 +256,7 @@ export default function OrderSection() {
                         aria-describedby={
                           errors.customerName ? 'err-nama' : undefined
                         }
-                        className={`mt-1.5 min-h-[46px] w-full scroll-mb-24 rounded-xl border bg-white px-4 text-sm text-[#111111] placeholder:text-[#4B4347]/70 ${
+                        className={`mt-1.5 min-h-[48px] w-full scroll-mb-32 rounded-xl border bg-white px-4 text-base text-[#111111] placeholder:text-[#4B4347]/70 sm:min-h-[46px] sm:text-sm ${
                           errors.customerName
                             ? 'border-[#873247] ring-1 ring-[#873247]'
                             : 'border-[#111111]/20'
@@ -296,7 +296,7 @@ export default function OrderSection() {
                         aria-describedby={
                           errors.customerPhone ? 'err-telefon' : undefined
                         }
-                        className={`mt-1.5 min-h-[46px] w-full scroll-mb-24 rounded-xl border bg-white px-4 text-sm text-[#111111] placeholder:text-[#4B4347]/70 ${
+                        className={`mt-1.5 min-h-[48px] w-full scroll-mb-32 rounded-xl border bg-white px-4 text-base text-[#111111] placeholder:text-[#4B4347]/70 sm:min-h-[46px] sm:text-sm ${
                           errors.customerPhone
                             ? 'border-[#873247] ring-1 ring-[#873247]'
                             : 'border-[#111111]/20'
@@ -326,7 +326,7 @@ export default function OrderSection() {
                         id="pilih-set"
                         value={selectedProductId}
                         onChange={(e) => setSelectedProductId(e.target.value)}
-                        className="mt-1.5 h-[46px] w-full rounded-xl border border-[#111111]/20 bg-white px-4 py-2 text-sm leading-normal font-medium text-[#111111]"
+                        className="mt-1.5 h-[48px] w-full rounded-xl border border-[#111111]/20 bg-white px-4 py-2 text-base leading-normal font-medium text-[#111111] sm:h-[46px] sm:text-sm"
                       >
                         {PRODUCTS.map((item) => (
                           <option key={item.id} value={item.id}>
@@ -346,6 +346,7 @@ export default function OrderSection() {
                       <input
                         id="kuantiti-set"
                         type="number"
+                        inputMode="numeric"
                         min={1}
                         max={200}
                         value={quantity}
@@ -353,7 +354,7 @@ export default function OrderSection() {
                           setQuantity(Number.parseInt(e.target.value || '1', 10))
                         }
                         aria-invalid={Boolean(errors.quantity)}
-                        className="mt-1.5 min-h-[46px] w-full scroll-mb-24 rounded-xl border border-[#111111]/20 bg-white px-4 text-sm font-semibold text-[#111111]"
+                        className="mt-1.5 min-h-[48px] w-full scroll-mb-32 rounded-xl border border-[#111111]/20 bg-white px-4 text-base font-semibold text-[#111111] sm:min-h-[46px] sm:text-sm"
                       />
                       {errors.quantity && (
                         <p
@@ -379,7 +380,7 @@ export default function OrderSection() {
                       placeholder="Tulis ucapan ringkas untuk disertakan bersama kotak hadiah..."
                       value={giftNote}
                       onChange={(e) => setGiftNote(e.target.value)}
-                      className="mt-1.5 w-full scroll-mb-24 rounded-xl border border-[#111111]/20 bg-white px-4 py-3 text-sm text-[#111111] placeholder:text-[#4B4347]/70"
+                      className="mt-1.5 w-full scroll-mb-32 rounded-xl border border-[#111111]/20 bg-white px-4 py-3 text-base text-[#111111] placeholder:text-[#4B4347]/70 sm:text-sm"
                     />
                   </div>
 
@@ -388,7 +389,7 @@ export default function OrderSection() {
                       <p className="text-xs font-semibold text-[#4B4347]">
                         Anggaran Jumlah ({quantity} kotak)
                       </p>
-                      <p className="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[#873247]">
+                      <p className="text-2xl font-extrabold tabular-nums text-[#7E2B41]">
                         RM{totalAmount}
                       </p>
                     </div>
@@ -396,7 +397,7 @@ export default function OrderSection() {
                     <button
                       type="submit"
                       disabled={status === 'loading'}
-                      className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#873247] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#6E2638] disabled:opacity-60"
+                      className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#7E2B41] px-7 text-sm font-semibold text-white transition-colors active:scale-[0.98] hover:bg-[#621E30] disabled:opacity-60 sm:w-auto"
                     >
                       {status === 'loading'
                         ? 'Menyediakan ringkasan pesanan...'

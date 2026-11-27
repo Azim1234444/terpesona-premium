@@ -25,6 +25,9 @@
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-ink);
+    scroll-padding-top: 76px;
+    scroll-padding-bottom: 100px;
+    -webkit-tap-highlight-color: rgba(126, 43, 65, 0.14);
   }
 
   /* Accessible visible focus indicator across all controls (R-32) */
@@ -41,6 +44,15 @@
 
 .rose-arch-card {
   border-radius: 999px 999px 32px 32px;
+}
+
+/* Hide scrollbars cleanly on horizontal mobile filter strips while preserving scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

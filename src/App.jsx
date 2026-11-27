@@ -10,6 +10,7 @@ import OrderSection from './components/OrderSection'
 import ProductModal from './components/ProductModal'
 import SearchModal from './components/SearchModal'
 import CartDrawer from './components/CartDrawer'
+import MobileBottomBar from './components/MobileBottomBar'
 
 const SECTION_IDS = [
   'utama',
@@ -144,7 +145,14 @@ export default function App() {
         onClear={handleClearCart}
       />
 
-      {/* Non-intrusive live toast confirmation with quick open Bakul action */}
+      <MobileBottomBar
+        activeSection={activeSection}
+        onOpenSearch={() => setSearchOpen(true)}
+        onOpenCart={() => setCartOpen(true)}
+        cartCount={totalCartBoxes}
+      />
+
+      {/* Non-intrusive live toast positioned cleanly above MobileBottomBar on phones */}
       <AnimatePresence>
         {toastMessage && (
           <motion.div
@@ -154,16 +162,16 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.22 }}
-            className="fixed right-5 bottom-5 z-40 flex items-center gap-3 rounded-full bg-[#111111] px-5 py-3 text-xs font-semibold text-white shadow-xl"
+            className="fixed right-4 bottom-20 left-4 z-40 flex items-center justify-between gap-3 rounded-full bg-[#111111] px-4 py-3 text-xs font-semibold text-white shadow-xl md:right-5 md:bottom-5 md:left-auto md:justify-start md:px-5"
           >
-            <span>{toastMessage}</span>
+            <span className="truncate">{toastMessage}</span>
             <button
               type="button"
               onClick={() => {
                 setToastMessage('')
                 setCartOpen(true)
               }}
-              className="rounded-full bg-[#DC869B] px-3 py-1 text-xs font-extrabold text-[#1E0B10] hover:bg-[#F8E5EA]"
+              className="shrink-0 rounded-full bg-[#DC869B] px-3.5 py-1.5 text-xs font-extrabold text-[#1E0B10] active:scale-95 hover:bg-[#F8E5EA]"
             >
               Lihat Bakul
             </button>

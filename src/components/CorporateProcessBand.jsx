@@ -9,9 +9,9 @@ export default function CorporateProcessBand() {
     <section
       id="pakej-majlis"
       aria-labelledby="pakej-heading"
-      className="border-t border-[#111111]/12 bg-[#F8EDF0] py-16 sm:py-20"
+      className="border-t border-[#111111]/12 bg-[#F8EDF0] py-12 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left column: Clear ordering workflow (authentic prose, not generic 3-step template) */}
           <motion.div
@@ -149,19 +149,19 @@ export default function CorporateProcessBand() {
                 </div>
               </dl>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <a
                   href={buildCorporateWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#7E2B41] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#621E30]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#7E2B41] px-6 text-sm font-semibold text-white transition-colors active:scale-[0.98] hover:bg-[#621E30] sm:min-h-[46px] sm:w-auto"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>Tanya Pakej Pukal di WhatsApp</span>
                 </a>
                 <a
                   href="#tempah"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#111111]/20 px-5 text-sm font-semibold text-[#111111] transition-colors hover:border-[#7E2B41] hover:text-[#7E2B41]"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-[#111111]/20 px-5 text-sm font-semibold text-[#111111] transition-colors active:scale-[0.98] hover:border-[#7E2B41] hover:text-[#7E2B41] sm:w-auto"
                 >
                   Isi Borang Pesanan
                 </a>

@@ -9,9 +9,9 @@ export default function EditorialAbout() {
     <section
       id="tentang-kami"
       aria-labelledby="tentang-heading"
-      className="relative overflow-x-clip bg-[#F6F4F5] pt-16 pb-12 sm:pt-20 md:pt-24 md:pb-16"
+      className="relative overflow-x-clip bg-[#F6F4F5] py-12 sm:py-20 md:pt-24 md:pb-16"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left column: Authentic brand story + paired CTA */}
           <motion.div

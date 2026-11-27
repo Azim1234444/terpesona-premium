@@ -37,26 +37,26 @@ export default function CollectionSection({ onSelectProduct, onAddToCart }) {
     <section
       id="koleksi"
       aria-labelledby="koleksi-heading"
-      className="bg-[#F6F4F5] pt-8 pb-20 sm:pb-24"
+      className="bg-[#F6F4F5] pt-6 pb-14 sm:pt-8 sm:pb-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Section header + Filter & Sort bar */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-6">
           <div>
             <h2
               id="koleksi-heading"
-              className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-[-0.02em] text-[#111111] sm:text-4xl"
+              className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-[-0.02em] text-[#111111] sm:text-4xl"
             >
               Koleksi kami
             </h2>
-            <p className="mt-2 max-w-xl text-base text-[#4B4347]">
+            <p className="mt-2 max-w-xl text-sm text-[#4B4347] sm:text-base">
               Kesemua 7 set hadiah sebenar Terpesona Premium. Tambah beberapa
               set berbeza ke dalam bakul atau klik mana-mana set untuk semak isi
               penuh kotak.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between gap-3 sm:justify-start">
             <label
               htmlFor="susun-koleksi"
               className="text-sm font-semibold text-[#111111]"
@@ -67,7 +67,7 @@ export default function CollectionSection({ onSelectProduct, onAddToCart }) {
               id="susun-koleksi"
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value)}
-              className="h-[44px] rounded-xl border border-[#111111]/20 bg-white px-4 py-2 text-sm leading-normal font-medium text-[#111111] hover:border-[#7E2B41]"
+              className="h-[46px] flex-1 rounded-xl border border-[#111111]/20 bg-white px-4 py-2 text-base leading-normal font-medium text-[#111111] hover:border-[#7E2B41] sm:h-[44px] sm:flex-none sm:text-sm"
             >
               <option value="price-desc">Harga Tertinggi</option>
               <option value="price-asc">Harga Terendah</option>
@@ -75,11 +75,11 @@ export default function CollectionSection({ onSelectProduct, onAddToCart }) {
           </div>
         </div>
 
-        {/* Category Filter Pills */}
+        {/* Category Filter Pills: clean horizontal swipe strip on mobile, wrapped row on sm+ */}
         <div
           role="group"
           aria-label="Tapis koleksi mengikut kategori"
-          className="mt-6 flex flex-wrap gap-2.5"
+          className="no-scrollbar -mx-4 mt-5 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-6 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0"
         >
           {CATEGORY_FILTERS.map((cat) => {
             const active = selectedCategory === cat.id
@@ -89,7 +89,7 @@ export default function CollectionSection({ onSelectProduct, onAddToCart }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`min-h-[44px] rounded-full px-5 text-sm font-semibold transition-colors ${
+                className={`min-h-[44px] shrink-0 rounded-full px-4 text-sm font-semibold transition-colors active:scale-95 sm:px-5 ${
                   active
                     ? 'bg-[#7E2B41] text-white'
                     : 'border border-[#111111]/15 bg-white text-[#111111] hover:border-[#7E2B41] hover:text-[#7E2B41]'
@@ -101,8 +101,8 @@ export default function CollectionSection({ onSelectProduct, onAddToCart }) {
           })}
         </div>
 
-        {/* Variable-Hierarchy Editorial Catalog Grid (balanced 2+1 / 1+1+1 / 1+2 rhythm across all sort modes when 7 sets shown) */}
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Variable-Hierarchy Editorial Catalog Grid */}
+        <div className="mt-7 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {sortedProducts.map((product, index) => {
             const isHeroFeatureCard =
               sortedProducts.length === 7 &&

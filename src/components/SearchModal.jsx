@@ -89,17 +89,17 @@ export default function SearchModal({ open, onClose, onSelectProduct }) {
             </button>
           </div>
 
-          {/* Quick term chips */}
-          <div className="flex flex-wrap items-center gap-2 border-b border-[#111111]/10 bg-[#F6F4F5] px-5 py-3">
-            <span className="text-xs font-semibold text-[#4B4347]">
-              Carian pantas:
+          {/* Quick term chips (44px mobile tap targets + horizontal scroll on narrow screens) */}
+          <div className="no-scrollbar flex items-center gap-2 overflow-x-auto border-b border-[#111111]/10 bg-[#F6F4F5] px-4 py-2.5 sm:flex-wrap sm:px-5">
+            <span className="shrink-0 text-xs font-semibold text-[#4B4347]">
+              Pantas:
             </span>
             {QUICK_TERMS.map((term) => (
               <button
                 key={term}
                 type="button"
                 onClick={() => setQuery(term)}
-                className="min-h-[36px] rounded-full border border-[#111111]/15 bg-white px-3.5 text-xs font-semibold text-[#111111] transition-colors hover:border-[#873247] hover:text-[#873247]"
+                className="min-h-[44px] shrink-0 rounded-full border border-[#111111]/15 bg-white px-4 text-xs font-semibold text-[#111111] transition-colors active:scale-95 hover:border-[#7E2B41] hover:text-[#7E2B41]"
               >
                 {term}
               </button>

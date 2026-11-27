@@ -128,18 +128,18 @@ export default function CartDrawer({
                         )}
 
                         <div className="mt-2.5 flex items-center justify-between">
-                          <div className="inline-flex items-center gap-1.5">
+                          <div className="inline-flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() =>
                                 onUpdateQty(entry.product.id, entry.quantity - 1)
                               }
                               aria-label={`Kurangkan kuantiti ${entry.product.name}`}
-                              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#111111]/20 text-sm font-bold text-[#111111] hover:border-[#7E2B41]"
+                              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#111111]/20 text-base font-bold text-[#111111] active:scale-95 hover:border-[#7E2B41]"
                             >
                               -
                             </button>
-                            <span className="w-7 text-center text-sm font-bold text-[#111111]">
+                            <span className="w-7 text-center text-base font-bold tabular-nums text-[#111111]">
                               {entry.quantity}
                             </span>
                             <button
@@ -148,7 +148,7 @@ export default function CartDrawer({
                                 onUpdateQty(entry.product.id, entry.quantity + 1)
                               }
                               aria-label={`Tambah kuantiti ${entry.product.name}`}
-                              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#111111]/20 text-sm font-bold text-[#111111] hover:border-[#7E2B41]"
+                              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#111111]/20 text-base font-bold text-[#111111] active:scale-95 hover:border-[#7E2B41]"
                             >
                               +
                             </button>
@@ -180,16 +180,16 @@ export default function CartDrawer({
                     value={generalNote}
                     onChange={(e) => setGeneralNote(e.target.value)}
                     placeholder="Contoh: Mohon pos sebelum Jumaat, kad ucapan untuk ibu..."
-                    className="mt-1.5 w-full rounded-xl border border-[#111111]/20 px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#4B4347]/70"
+                    className="mt-1.5 w-full rounded-xl border border-[#111111]/20 px-3.5 py-2.5 text-base text-[#111111] placeholder:text-[#4B4347]/70 sm:text-sm"
                   />
                 </div>
               </div>
             )}
           </div>
 
-          {/* Sticky footer actions when cart has items */}
+          {/* Sticky footer actions when cart has items (with mobile safe-area inset) */}
           {items.length > 0 && (
-            <div className="border-t border-[#111111]/10 bg-[#F6F4F5] p-5">
+            <div className="border-t border-[#111111]/10 bg-[#F6F4F5] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
               <div className="flex items-baseline justify-between">
                 <span className="text-sm font-semibold text-[#4B4347]">
                   Anggaran Jumlah ({totalBoxes} kotak)
