@@ -54,10 +54,10 @@ export default function HeroSection() {
       className="relative overflow-x-clip px-4 pt-4 pb-10 sm:px-8 md:pt-0 md:pb-16"
     >
       <div className="mx-auto max-w-6xl">
-        {/* Main Hero Focal Composition: compact above-the-fold framing on mobile, dramatic HUSH interlock on tablet/desktop */}
+        {/* Main Hero Focal Composition: symmetric 3-column lockup so pilihan & anda flank the 3D box evenly */}
         <div
           style={{ perspective: 1100 }}
-          className="relative mx-auto flex max-w-5xl flex-col items-center justify-center pt-1 pb-2 md:min-h-[395px] md:pt-2 md:pb-12 lg:min-h-[435px]"
+          className="relative mx-auto flex max-w-5xl flex-col items-center justify-start pt-1 pb-2 md:min-h-[420px] md:pt-4 md:pb-16 lg:min-h-[470px]"
         >
           <motion.h1
             id="hero-heading"
@@ -68,7 +68,7 @@ export default function HeroSection() {
             }
             className="relative z-10 flex w-full flex-col items-center text-center select-none"
           >
-            <span className="block overflow-hidden pb-0.5">
+            <span className="block overflow-hidden pb-1">
               <motion.span
                 initial={
                   prefersReducedMotion
@@ -81,13 +81,13 @@ export default function HeroSection() {
                   delay: prefersReducedMotion ? 0 : 0.65,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="block font-[family-name:var(--font-display)] text-[clamp(3.1rem,13.5vw,9.4rem)] leading-[0.84] font-extrabold tracking-[-0.04em] text-[#111111] uppercase"
+                className="block font-[family-name:var(--font-display)] text-[clamp(3.1rem,13.5vw,8.8rem)] leading-[0.86] font-extrabold tracking-[-0.03em] text-[#111111] uppercase"
               >
                 HADIAH
               </motion.span>
             </span>
 
-            <span className="mt-1 block w-full overflow-hidden md:mt-4 lg:mt-4">
+            <span className="mt-1 block w-full overflow-hidden md:mt-11 lg:mt-14">
               <motion.span
                 initial={
                   prefersReducedMotion
@@ -100,10 +100,11 @@ export default function HeroSection() {
                   delay: prefersReducedMotion ? 0 : 0.16,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="flex items-baseline justify-center gap-2.5 font-[family-name:var(--font-display)] text-[clamp(1.95rem,7.8vw,5.25rem)] leading-[0.98] font-normal tracking-[-0.03em] text-[#111111] md:gap-[255px] lg:gap-[355px]"
+                className="flex items-baseline justify-center gap-2.5 font-[family-name:var(--font-display)] text-[clamp(1.95rem,7.8vw,4.85rem)] leading-[1] font-normal tracking-[-0.03em] text-[#111111] md:grid md:grid-cols-[1fr_270px_1fr] md:gap-0 lg:grid-cols-[1fr_345px_1fr]"
               >
-                <span>pilihan</span>
-                <span>anda</span>
+                <span className="md:pr-4 md:text-right lg:pr-6">pilihan</span>
+                <span className="hidden md:block" aria-hidden="true" />
+                <span className="md:pl-4 md:text-left lg:pl-6">anda</span>
               </motion.span>
             </span>
           </motion.h1>
@@ -130,7 +131,7 @@ export default function HeroSection() {
               duration: 0.7,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="pointer-events-none relative z-20 mt-2 w-[195px] sm:w-[245px] md:absolute md:top-[61%] md:left-1/2 md:mt-0 md:w-[235px] md:-translate-x-1/2 md:-translate-y-1/2 lg:top-[59%] lg:w-[320px]"
+            className="pointer-events-none relative z-20 mt-2 w-[195px] sm:w-[245px] md:absolute md:top-[67%] md:left-1/2 md:mt-0 md:w-[245px] md:-translate-x-1/2 md:-translate-y-1/2 lg:top-[66%] lg:w-[315px]"
           >
             <img
               src="/images/editorial/hero-giftbox.png"
